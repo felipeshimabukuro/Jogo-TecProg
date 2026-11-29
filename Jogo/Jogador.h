@@ -14,6 +14,7 @@ namespace Escavadores_intrepidos {
 			class Jogador : public Personagem {
 			private:
 				bool acaoPressionada;
+				bool chao;
 				short int num;
 				static int pontos;
 				int inventario;

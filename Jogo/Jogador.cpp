@@ -23,11 +23,10 @@ namespace Escavadores_intrepidos {
 
             void Jogador::inicializa() { //tive q mudar pq tava dando mto b.o., nao rodava slk
                 chaoAtual = NULL;
+                chao = true;
                 acaoPressionada = false;
                 inicializarVida(100);
                 dano = 5;
-
-                vel = sf::Vector2f(max_velx, max_vely);
 
                 corpo.setSize(sf::Vector2f(GRID, GRID));
                 corpo.setPosition(x, y);
@@ -291,7 +290,8 @@ namespace Escavadores_intrepidos {
                 Personagem::salvarDataBuffer();
                 buffer << pontos << " ";
                 buffer << inventario << " ";
-                buffer << t_dano;
+                buffer << t_dano << " ";
+                buffer << chao;
                 //blocos pendentes
             }
 

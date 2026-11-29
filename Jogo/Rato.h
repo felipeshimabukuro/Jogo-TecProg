@@ -9,7 +9,6 @@ namespace Escavadores_intrepidos {
             class Rato : public Inimigo
             {
             private:
-                static const int dist_detec;
                 static const int dist_atk;
                 string estado;
 

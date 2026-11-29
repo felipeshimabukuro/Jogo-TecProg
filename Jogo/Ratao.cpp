@@ -1,6 +1,6 @@
 #include "Bibliotecas.h"
 #include "Ratao.h"
-#include "Proj_boss.h"
+#include "Proj_ratao.h"
 #define SEGUNDOS *60
 #define COR_DEFAULT sf::Color(140, 20, 20)
 
@@ -62,7 +62,7 @@ namespace Escavadores_intrepidos {
 				if (dir == 1)
 					spawn_x = x_batida + largura_batida - 20;
 
-				Proj_boss* novoProjetil = new Proj_boss(dir, spawn_x, spawn_y);
+				Proj_ratao* novoProjetil = new Proj_ratao(dir, spawn_x, spawn_y);
 				if (novoProjetil)
 				{
 					novoProjetil->setFragmentos(3 + (ind % 3));

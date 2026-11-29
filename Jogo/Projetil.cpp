@@ -36,16 +36,11 @@ namespace Escavadores_intrepidos {
 		{
 			Entidade::salvarDataBuffer();
 			buffer << velX << " ";
-			buffer << vely << " ";
 			buffer << direcao << " ";
 		}
 
 		void Projetil::setVelX(const float vx) {
 			velX = vx;
-		}
-
-		void Projetil::setVelY(const float vy) {
-			vely = vy;
 		}
 	}
 }

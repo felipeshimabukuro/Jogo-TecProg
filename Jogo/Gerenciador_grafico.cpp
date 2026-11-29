@@ -31,6 +31,7 @@ namespace Escavadores_intrepidos {
 			carregarTextura("ratao", "assets/boss.png");
 			carregarTextura("chao", "assets/chao.png");
 			carregarTextura("menu", "assets/menu.png");
+			carregarTextura("fundo_neutro", "assets/fundo_neutro.png");
 			// ================================================================
 		}
 

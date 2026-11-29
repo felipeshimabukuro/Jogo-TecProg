@@ -4,12 +4,12 @@ namespace Escavadores_intrepidos {
 	namespace Entidades {
 		namespace Personagens {
 
-			const int Rato::dist_detec = 360;
 			const int Rato::dist_atk = 180;
 
 			Rato::Rato(const sf::Vector2f pos, const sf::Vector2f tam, Jogador* j1, Jogador* j2) :
 				Inimigo(pos, tam, j1, j2)
 			{
+				dist_detec = 360;
 				boss = false;
 				inicializarVida(15);
 				lado = 1;                        // Olhando para a direita

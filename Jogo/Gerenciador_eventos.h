@@ -3,6 +3,8 @@
 #include "Gerenciador_grafico.h"
 #include "Jogador.h"
 
+// Modelo inspirado no canal Gege++ do youtube
+
 namespace Escavadores_intrepidos {
 	class Menu;
 	class Jogo;
@@ -19,7 +21,7 @@ namespace Escavadores_intrepidos {
 			Jogador* pJogador2;
 			Jogo* pJogo;
 			Menu* pMenu;
-			//Singleton (ex-monitor Gege++)
+
 			static Gerenciador_eventos* pEventos;
 			Gerenciador_eventos();
 

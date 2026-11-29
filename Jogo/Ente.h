@@ -14,6 +14,8 @@ namespace Escavadores_intrepidos {
 	protected:
 		static Gerenciador_grafico* pGG;
 		sf::Sprite sprite;
+		static int cont_id;
+		int id;
 
 	public:
 		Ente();
@@ -22,6 +24,7 @@ namespace Escavadores_intrepidos {
 		virtual void desenhar(sf::RenderWindow* window);
 		void setTextura(const string& idTextura, const sf::Vector2f& tam = sf::Vector2f(0.0f, 0.0f));
 		const void setGG(Gerenciador_grafico* GG) const;
+		int getId() const;
 	};
 
 }

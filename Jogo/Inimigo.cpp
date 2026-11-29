@@ -21,7 +21,6 @@ namespace Escavadores_intrepidos {
 			}
 
 			void Inimigo::inicializa() {
-				vel = sf::Vector2f(max_velx / 5.0f, max_vely / 5.0f);
 				dano = nivel_maldade;
 
 				corpo.setSize(sf::Vector2f(GRID, GRID));
@@ -46,12 +45,13 @@ namespace Escavadores_intrepidos {
 				float tamJogadorX = j->getTam().x;
 				float tamInimigoX = corpo.getSize().x;
 				float deltaX = 0.0f;
+				float passo = max_velx / 5.0f;
 
 				if (posJogador.x > posInimigo.x) {
 					// Inimigo à esquerda do jogador: persegue para a direita (+X)
 					float gap = posJogador.x - (posInimigo.x + tamInimigoX);
 					if (gap > 0.0f) {
-						deltaX = (gap < vel.x) ? gap : vel.x;
+						deltaX = (gap < passo) ? gap : passo;
 						x += deltaX;
 						lado = 1;
 					}
@@ -60,7 +60,7 @@ namespace Escavadores_intrepidos {
 					// Inimigo à direita do jogador: persegue para a esquerda (-X)
 					float gap = posInimigo.x - (posJogador.x + tamJogadorX);
 					if (gap > 0.0f) {
-						deltaX = (gap < vel.x) ? gap : vel.x;
+						deltaX = (gap < passo) ? gap : passo;
 						x -= deltaX;
 						lado = -1;
 					}
@@ -131,7 +131,6 @@ namespace Escavadores_intrepidos {
 				if (ds.x <= ds.y) {
 					if (getY() < ent->getY() && vely >= 0.0f) {
 						vely = 0.0f;
-						chao = true;
 					}
 					else if (getY() > ent->getY() && vely < 0.0f) {
 						vely = 0.0f;
@@ -179,16 +178,17 @@ namespace Escavadores_intrepidos {
 				}
 
 				float movX = x_alvo - x;
-				if (fabs(movX) > vel.x)
+				float passo = max_velx / 5.0f;
+				if (fabs(movX) > passo)
 				{
 					if (movX > 0.0f)
 					{
-						x += vel.x;
+						x += passo;
 						lado = 1;
 					}
 					else
 					{
-						x -= vel.x;
+						x -= passo;
 						lado = -1;
 					}
 				}

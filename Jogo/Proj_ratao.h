@@ -5,14 +5,14 @@
 namespace Escavadores_intrepidos {
 	namespace Entidades
 	{
-		class Proj_boss : public Projetil
+		class Proj_ratao : public Projetil
 		{
 		private:
 			int fragmentos;
 
 		public:
-			Proj_boss(float vX, float vY, short int direcao);
-			~Proj_boss();
+			Proj_ratao(float vX, float vY, short int direcao);
+			~Proj_ratao();
 			void setFragmentos(int frag);
 			const int getFragmentos() const;
 			void colisao(Entidade* ent, sf::Vector2f ds = sf::Vector2f(0.0f, 0.0f));

@@ -6,10 +6,8 @@ namespace Escavadores_intrepidos {
 
 			Personagem::Personagem(const sf::Vector2f pos, const sf::Vector2f tam) :
 				Entidade(pos.x, pos.y),
-				chao(true),
 				velx(0),
-				max_velx(5.0f),
-				dano(dano)
+				max_velx(5.0f)
 			{
 				barraFundo.setFillColor(sf::Color(40, 40, 40, 200));
 				barraFundo.setOutlineThickness(1.0f);
@@ -25,12 +23,7 @@ namespace Escavadores_intrepidos {
 			{
 				Entidade::salvarDataBuffer();
 				buffer << velx << " ";
-				buffer << vely << " ";
 				buffer << num_vidas << " ";
-			}
-
-			const float Personagem::getVely() const {
-				return vely;
 			}
 
 			const float Personagem::getVelx() const {
@@ -41,9 +34,8 @@ namespace Escavadores_intrepidos {
 				return dano;
 			}
 
-			void Personagem::setVel(const sf::Vector2f v) {
-				velx = v.x;
-				vely = v.y;
+			void Personagem::setVelx(const float vx) {
+				velx = vx;
 			}
 
 			void Personagem::desenhar(sf::RenderWindow* window)

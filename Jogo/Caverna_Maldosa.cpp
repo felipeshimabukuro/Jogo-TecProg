@@ -166,6 +166,7 @@ namespace Escavadores_intrepidos {
 
                     istringstream ss(linha);
 
+                    int id;
                     float x, y;
                     bool ativo;
 
@@ -175,16 +176,19 @@ namespace Escavadores_intrepidos {
                     {
                         float velX, velY;
                         int num_vidas, pontos, inventario, t_dano;
-                        ss >> x >> y >> ativo >> velX >> velY >> num_vidas >> pontos >> inventario >> t_dano;
+                        bool chao = true;
+                        ss >> id >> x >> y >> ativo >> velY >> velX >> num_vidas >> pontos >> inventario >> t_dano >> chao;
                         Jogador* pAlvo = (!pJogador1 || pJogador1->getPos().x != 0.0f || pJogador1->getPos().y != 0.0f) && pJogador2 ? pJogador2 : pJogador1;
                         if (pAlvo)
                         {
                             pAlvo->setPos(sf::Vector2f(x, y));
                             pAlvo->setAtivo(ativo);
-                            pAlvo->setVel(sf::Vector2f(velX, velY));
+                            pAlvo->setVelx(velX);
+                            pAlvo->setVelY(velY);
                             pAlvo->setNumVidas(num_vidas);
                             pAlvo->setInventario(inventario);
                             pAlvo->setTDano(t_dano);
+                            pAlvo->setChao(chao);
 
                             Jogador::setPontos(pontos);
                         }
@@ -192,18 +196,20 @@ namespace Escavadores_intrepidos {
                     }
                     case 1: // Plataforma
                     {
+                        float velY = 0.0f;
                         int ticks = 0;
                         bool danoso = false;
-                        ss >> x >> y >> ativo >> ticks >> danoso;
+                        ss >> id >> x >> y >> ativo >> velY >> ticks >> danoso;
                         criarPlataforma(sf::Vector2f(x, y), danoso);
                         Plataforma::setTicks(ticks);
                         break;
                     }
                     case 2: // Magma
                     {
+                        float velY = 0.0f;
                         int ticks = 0;
                         bool danoso = true;
-                        ss >> x >> y >> ativo >> ticks >> danoso;
+                        ss >> id >> x >> y >> ativo >> velY >> ticks >> danoso;
                         criarMagma(sf::Vector2f(x, y), danoso);
                         Magma::setTicks(ticks);
                         break;
@@ -214,7 +220,7 @@ namespace Escavadores_intrepidos {
                         int num_vidas, nivel_maldade, walk_cd, lado, x_alvo, tiro_cd;
                         string estado;
 
-                        ss >> x >> y >> ativo >> velX >> velY >> num_vidas
+                        ss >> id >> x >> y >> ativo >> velY >> velX >> num_vidas
                             >> nivel_maldade >> walk_cd >> lado >> x_alvo
                             >> tiro_cd >> estado;
 
@@ -222,7 +228,8 @@ namespace Escavadores_intrepidos {
                         if (top)
                         {
                             top->setAtivo(ativo);
-                            top->setVel(sf::Vector2f(velX, velY));
+                            top->setVelx(velX);
+                            top->setVelY(velY);
                             top->setNumVidas(num_vidas);
                             top->setNivelMaldade(nivel_maldade);
                             top->setWalkCd(walk_cd);
@@ -241,7 +248,7 @@ namespace Escavadores_intrepidos {
                         int num_vidas, nivel_maldade, walk_cd, lado, x_alvo;
                         string estado;
 
-                        ss >> x >> y >> ativo >> velX >> velY >> num_vidas
+                        ss >> id >> x >> y >> ativo >> velY >> velX >> num_vidas
                             >> nivel_maldade >> walk_cd >> lado >> x_alvo
                             >> estado;
 
@@ -249,7 +256,8 @@ namespace Escavadores_intrepidos {
                         if (rato)
                         {
                             rato->setAtivo(ativo);
-                            rato->setVel(sf::Vector2f(velX, velY));
+                            rato->setVelx(velX);
+                            rato->setVelY(velY);
                             rato->setNumVidas(num_vidas);
                             rato->setNivelMaldade(nivel_maldade);
                             rato->setWalkCd(walk_cd);
@@ -267,7 +275,7 @@ namespace Escavadores_intrepidos {
                         short int direcao;
                         int dano;
 
-                        ss >> x >> y >> ativo >> velX >> velY >> direcao >> dano;
+                        ss >> id >> x >> y >> ativo >> velY >> velX >> direcao >> dano;
 
                         Proj_top* proj = new Proj_top(direcao, x, y);
                         if (proj)
@@ -283,13 +291,15 @@ namespace Escavadores_intrepidos {
                     }
                     case 6: // chao
                     {
+                        float velY = 0.0f;
                         int ticks;
-                        ss >> x >> y >> ativo >> ticks;
+                        ss >> id >> x >> y >> ativo >> velY >> ticks;
 
                         Chao* chao = new Chao(sf::Vector2f(x, y), sf::Vector2f(WIDTH, 300.0f));
                         if (chao)
                         {
                             chao->setAtivo(ativo);
+                            chao->setVelY(velY);
                             chao->setTicks(ticks);
 
                             pGC->setChao(chao);

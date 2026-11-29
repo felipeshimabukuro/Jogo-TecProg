@@ -10,7 +10,6 @@ namespace Escavadores_intrepidos {
 			{
 			private:
 				string estado;
-				bool cavando;
 				int tiro_cd;
 				static const int dist_atk;
 				static const int tempo_tiro;
@@ -20,7 +19,6 @@ namespace Escavadores_intrepidos {
 				Topeira(const sf::Vector2f pos, const sf::Vector2f tam, Jogador* j1, Jogador* j2);
 				~Topeira();
 				list<Projetil*>* getProjeteisPendentes();
-				void cavar();
 				void atirar();
 				bool perto();
 				void seguir();

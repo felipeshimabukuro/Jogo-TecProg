@@ -1,4 +1,4 @@
-#include "Proj_boss.h"
+#include "Proj_ratao.h"
 #include "Proj_top.h"
 #include "Gerenciador_colisao.h"
 
@@ -6,7 +6,7 @@ namespace Escavadores_intrepidos {
 	namespace Entidades {
 		using namespace Gerenciadores;
 
-		Proj_boss::Proj_boss(float vX, float vY, short int direcao) :
+		Proj_ratao::Proj_ratao(float vX, float vY, short int direcao) :
 			Projetil(vX, vY, direcao),
 			fragmentos(3)
 		{
@@ -20,21 +20,21 @@ namespace Escavadores_intrepidos {
 			sprite.setPosition(x, y);
 		}
 
-		Proj_boss::~Proj_boss()
+		Proj_ratao::~Proj_ratao()
 		{
 		}
 
-		void Proj_boss::setFragmentos(int frag)
+		void Proj_ratao::setFragmentos(int frag)
 		{
 			fragmentos = frag;
 		}
 
-		const int Proj_boss::getFragmentos() const
+		const int Proj_ratao::getFragmentos() const
 		{
 			return fragmentos;
 		}
 
-		void Proj_boss::colisao(Entidade* ent, sf::Vector2f ds)
+		void Proj_ratao::colisao(Entidade* ent, sf::Vector2f ds)
 		{
 			if (ent)
 			{
@@ -73,13 +73,13 @@ namespace Escavadores_intrepidos {
 			}
 		}
 
-		void Proj_boss::salvarDataBuffer()
+		void Proj_ratao::salvarDataBuffer()
 		{
 			Projetil::salvarDataBuffer();
 			buffer << fragmentos;
 		}
 
-		void Proj_boss::salvar()
+		void Proj_ratao::salvar()
 		{
 			buffer.str(""); // Limpa dados de saves anteriores no buffer
 			buffer.clear();
@@ -87,7 +87,7 @@ namespace Escavadores_intrepidos {
 			salvarDataBuffer();
 		}
 
-		string Proj_boss::getArquivoSave() const
+		string Proj_ratao::getArquivoSave() const
 		{
 			return "saves/projBoss.txt";
 		}

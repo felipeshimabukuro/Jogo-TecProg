@@ -11,7 +11,6 @@ namespace Escavadores_intrepidos {
 
 			Topeira::Topeira(const sf::Vector2f pos, const sf::Vector2f tam, Jogador* j1, Jogador* j2) :
 				Inimigo(pos, tam, j1, j2),
-				cavando(false),
 				tiro_cd(0)
 			{
 				nivel_maldade = rand() % 3 + 1;
@@ -33,30 +32,18 @@ namespace Escavadores_intrepidos {
 			{
 			}
 
-			void Topeira::cavar()
-			{
-				cavando = !cavando;
-			}
-
 			void Topeira::atirar()
 			{
-				if (cavando) { cavar(); }
-
 				if (tiro_cd <= 0)
 				{
-					if (!cavando)
-					{
-						Projetil* novoProjetil = new Proj_top(lado, x + GRID / 2, y + GRID / 2);
-						projeteisPendentes.push_back(novoProjetil);
-					}
+					Projetil* novoProjetil = new Proj_top(lado, x + GRID / 2, y + GRID / 2);
+					projeteisPendentes.push_back(novoProjetil);
 					tiro_cd = tempo_tiro / nivel_maldade;
 				}
 			}
 
 			void Topeira::seguir()
 			{
-				if (!cavando) { cavar(); }
-
 				Jogador* jogador = getJogadorAlvo();
 				if (jogador)
 				{

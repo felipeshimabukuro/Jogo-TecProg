@@ -170,7 +170,7 @@
     <ClCompile Include="Personagem.cpp" />
     <ClCompile Include="Jogo.cpp" />
     <ClCompile Include="Projetil.cpp" />
-    <ClCompile Include="Proj_boss.cpp" />
+    <ClCompile Include="Proj_ratao.cpp" />
     <ClCompile Include="Proj_top.cpp" />
     <ClCompile Include="Plataforma.cpp" />
     <ClCompile Include="Rato.cpp" />
@@ -199,7 +199,7 @@
     <ClInclude Include="Personagem.h" />
     <ClInclude Include="Jogo.h" />
     <ClInclude Include="Projetil.h" />
-    <ClInclude Include="Proj_boss.h" />
+    <ClInclude Include="Proj_ratao.h" />
     <ClInclude Include="Proj_top.h" />
     <ClInclude Include="Plataforma.h" />
     <ClInclude Include="Rato.h" />

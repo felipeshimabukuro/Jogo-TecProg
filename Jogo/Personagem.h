@@ -9,9 +9,7 @@ namespace Escavadores_intrepidos {
 			protected:
 				float velx;
 				const float max_velx;
-				bool chao;
 				int dano;
-				sf::Vector2f vel;
 
 				int num_vidas;
 				int max_vidas;
@@ -32,10 +30,9 @@ namespace Escavadores_intrepidos {
 				virtual void executar() = 0;
 				virtual void receberDano(int dano) = 0;
 
-				const float getVely() const;
 				const float getVelx() const;
 				int getDano() const;
-				void setVel(const sf::Vector2f v);
+				void setVelx(const float vx);
 
 				void setNumVidas(const int vidas);
 				const int getNumVidas() const;

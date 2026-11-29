@@ -6,8 +6,9 @@ namespace Escavadores_intrepidos {
     using namespace Gerenciadores;
 
     Gerenciador_grafico* Ente::pGG = Gerenciador_grafico::getGerenciadorGrafico();
+    int Ente::cont_id = 1;
 
-    Ente::Ente()
+    Ente::Ente() : id(cont_id++)
     {
     }
 
@@ -44,6 +45,8 @@ namespace Escavadores_intrepidos {
 
     const void Ente::setGG(Gerenciador_grafico* GG) const
     {
-        pGG = GG;
+        if(GG) pGG = GG;
     }
+
+    int Ente::getId() const { return id; }
 }

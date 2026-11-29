@@ -31,9 +31,19 @@ namespace Escavadores_intrepidos {
 
 		void Entidade::salvarDataBuffer()
 		{
+			buffer << id << " ";
 			buffer << x << " ";
 			buffer << y << " ";
 			buffer << ativo << " ";
+			buffer << vely << " ";
+		}
+
+		const float Entidade::getVely() const {
+			return vely;
+		}
+
+		void Entidade::setVelY(const float vy) {
+			vely = vy;
 		}
 
 		const float Entidade::getX() const {

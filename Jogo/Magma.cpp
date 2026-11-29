@@ -49,18 +49,6 @@ namespace Escavadores_intrepidos {
                 }
             }
 
-            /*void Magma::colisao(Entidade* ent, sf::Vector2f ds)
-            {
-                if (ent == NULL || !ent->getAtivo())
-                    return;
-
-                Jogador* pJog = dynamic_cast<Jogador*>(ent);
-                if (pJog != NULL)
-                {
-                    obstaculizar(pJog);
-                }
-            }*/
-
             void Magma::executar()
             {
                 aplicarGravidade();

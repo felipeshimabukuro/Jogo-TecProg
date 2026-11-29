@@ -37,6 +37,8 @@ namespace Escavadores_intrepidos {
 
 			void setAtivo(bool a);
 			const bool getAtivo() const;
+			const float getVely() const;
+			void setVelY(const float vy);
 			void aplicarGravidade();
 
 			const string getBuffer() const;

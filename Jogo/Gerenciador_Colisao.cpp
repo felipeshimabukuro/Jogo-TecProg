@@ -13,15 +13,20 @@ namespace Escavadores_intrepidos {
 			LPs(),
 			pJog1(NULL),
 			pJog2(NULL),
-			LE(NULL)
+			LE(NULL),
+			pChao(NULL)
 		{
 		}
 
 		Gerenciador_colisao::~Gerenciador_colisao()
 		{
 			pJog1 = NULL;
+			pJog2 = NULL;
 			LIs.clear();
 			LOs.clear();
+			LPs.clear();
+			LE = NULL;
+			pChao = NULL;
 			pColisao = NULL;
 		}
 

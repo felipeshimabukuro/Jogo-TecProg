@@ -12,23 +12,24 @@ namespace Escavadores_intrepidos {
         sairDoLoop(false),
         estadoAtual(EstadoMenu::PRINCIPAL)
     {
-        /*sf::Texture* texFundo = pGG->getTextura("menu");
-        if (texFundo)
-        {
-            fundoMenu.setSize(sf::Vector2f(WIDTH, HEIGHT));
-            fundoMenu.setPosition(0.0f, 0.0f);
-            fundoMenu.setTexture(texFundo);
-        }*/
-
         if (!fonte.loadFromFile("arial.ttf")) {
             cout << "Erro ao carregar a fonte do menu!" << endl;
         }
 
         tituloMenu.setFont(fonte);
-        tituloMenu.setString("Cavadores Intrepidos");
+        tituloMenu.setString("Escavadores Intrepidos");
         tituloMenu.setCharacterSize(50);
         tituloMenu.setFillColor(sf::Color::White);
-        tituloMenu.setPosition(200.0f, 100.0f);
+        tituloMenu.setPosition(190.0f, 100.0f);
+
+        if (pGG) {
+            sf::Texture* texFundoNeutro = pGG->getTextura("fundo_neutro");
+            if (texFundoNeutro) {
+                fundoNeutro.setSize(sf::Vector2f(WIDTH, HEIGHT));
+                fundoNeutro.setPosition(0.0f, 0.0f);
+                fundoNeutro.setTexture(texFundoNeutro);
+            }
+        }
 
         atualizarOpcoesBotoes({ "Novo Jogo", "Carregar Jogo", "Ranking", "Sair" });
     }
@@ -160,7 +161,7 @@ namespace Escavadores_intrepidos {
         else if (estadoAtual == EstadoMenu::RANKING) {
             if (opcaoSelecionada == 0) {
                 estadoAtual = EstadoMenu::PRINCIPAL;
-                tituloMenu.setString("Cavadores Intrepidos");
+                tituloMenu.setString("Escavadores Intrepidos");
                 atualizarOpcoesBotoes({ "Novo Jogo", "Carregar Jogo", "Ranking", "Sair" });
             }
         }
@@ -226,8 +227,8 @@ namespace Escavadores_intrepidos {
         estadoAtual = EstadoMenu::PRINCIPAL;
         sairDoLoop = false;
 
-        tituloMenu.setString("Cavadores Intrepidos");
-        tituloMenu.setPosition(147.5f, 160.0f);
+        tituloMenu.setString("Escavadores Intrepidos");
+        tituloMenu.setPosition(137.5f, 160.0f);
 
         atualizarOpcoesBotoes({ "Novo Jogo", "Carregar Jogo", "Ranking", "Sair" });
 
@@ -254,6 +255,11 @@ namespace Escavadores_intrepidos {
             estadoAtual == EstadoMenu::QTD_JOGADORES)
         {
             window->draw(fundoMenu);
+        }
+        else if (estadoAtual == EstadoMenu::RANKING ||
+                 estadoAtual == EstadoMenu::PAUSE)
+        {
+            window->draw(fundoNeutro);
         }
         window->draw(tituloMenu);
         if (estadoAtual == EstadoMenu::RANKING) {

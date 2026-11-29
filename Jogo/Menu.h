@@ -16,6 +16,7 @@ namespace Escavadores_intrepidos {
         vector<sf::Text> textosBotoes;
         vector<sf::Text> textosRanking;
         sf::RectangleShape fundoMenu;
+        sf::RectangleShape fundoNeutro;
 
         int opcaoSelecionada;
         bool sairDoLoop;
