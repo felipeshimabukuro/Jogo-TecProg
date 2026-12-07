@@ -3,6 +3,8 @@
 #include "Magma.h"
 #include "Rato.h"
 
+//Carregar e salvamento inspirado na oficina de "save" do peteco
+
 namespace Escavadores_intrepidos {
     namespace Fases {
         class Caverna_Maldosa : public Fase {

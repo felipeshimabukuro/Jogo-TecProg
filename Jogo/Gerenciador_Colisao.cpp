@@ -2,6 +2,8 @@
 #include "Ratao.h"
 #include "Topeira.h"
 
+// Modelo inspirado no canal Gege++ do youtube
+
 namespace Escavadores_intrepidos {
 	namespace Gerenciadores {
 

@@ -3,6 +3,8 @@
 #include "Entidade.h"
 #include "Gerenciador_grafico.h"
 
+//Lista inspirada no diagrama de classes e nos slides do professor Simão, assim como suas classes aninhadas
+
 namespace Escavadores_intrepidos {
 	namespace Listas
 	{

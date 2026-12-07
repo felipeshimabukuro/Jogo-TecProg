@@ -1,6 +1,8 @@
 #include "Caverna_Maldosa.h"
 #include "Proj_top.h"
 
+//Carregar e salvamento inspirado na oficina de "save" do peteco
+
 namespace Escavadores_intrepidos {
     namespace Fases {
 

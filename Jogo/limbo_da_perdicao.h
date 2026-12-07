@@ -3,6 +3,8 @@
 #include "Espinho.h"
 #include "Ratao.h"
 
+//Carregar e salvamento inspirado na oficina de "save" do peteco
+
 namespace Escavadores_intrepidos {
     namespace Fases {
         class Limbo_da_perdicao : public Fase {
